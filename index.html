@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经典的相遇 · 传统经典如何走进孩子的生命</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1410;
+    --ink-light: #4a3f35;
+    --paper: #faf6ef;
+    --paper-warm: #f5ede0;
+    --rust: #b05a2a;
+    --rust-light: #d4845a;
+    --sage: #7a8c6e;
+    --sage-light: #a8b89a;
+    --gold: #c49a3c;
+    --gold-light: #e8c878;
+    --blush: #d4967a;
+    --line: rgba(28,20,16,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* 纹理背景 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* Cover */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(176,90,42,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 85% 10%, rgba(122,140,110,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(196,154,60,0.08) 0%, transparent 70%);
+  }
+
+  .cover-deco {
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%;
+    height: 100%;
+    opacity: 0.06;
+    background: repeating-linear-gradient(
+      -45deg,
+      #fff 0px,
+      #fff 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  }
+
+  .cover-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cover-circle:nth-child(1) { width: 500px; height: 500px; top: -150px; right: -100px; }
+  .cover-circle:nth-child(2) { width: 300px; height: 300px; bottom: 100px; right: 150px; border-color: rgba(196,154,60,0.15); }
+  .cover-circle:nth-child(3) { width: 180px; height: 180px; top: 40%; left: 5%; border-color: rgba(122,140,110,0.2); }
+
+  .cover-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 800px;
+  }
+
+  .cover-label {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .cover-title {
+    font-size: clamp(42px, 8vw, 80px);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .cover-title em {
+    font-style: normal;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .cover-subtitle {
+    font-size: clamp(15px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-top: 16px;
+    margin-bottom: 50px;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .cover-line {
+    width: 60px;
+    height: 2px;
+    background: var(--rust-light);
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .cover-quote {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  .cover-footer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .cover-nav {
+    display: flex;
+    gap: 28px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .cover-scroll {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* Main content */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* Pull quote / opener */
+  .opener {
+    margin-bottom: 80px;
+    padding: 50px 0;
+    border-top: 2px solid var(--rust);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .opener::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--rust);
+    opacity: 0.15;
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    line-height: 1;
+  }
+
+  .opener p {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .opener em {
+    font-style: normal;
+    color: var(--rust);
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 72px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--rust);
+    opacity: 0.2;
+    line-height: 1;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: clamp(18px, 2.5vw, 23px);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .section-title span {
+    display: block;
+    font-size: 12px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    color: var(--rust-light);
+    letter-spacing: 0.3em;
+    margin-bottom: 4px;
+  }
+
+  .section p {
+    font-size: 16px;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+    line-height: 1.95;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--rust);
+    padding: 24px 28px;
+    margin: 32px 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .highlight p {
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  /* Quality grid / Seed types */
+  .qualities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .quality-card {
+    padding: 24px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .quality-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(28,20,16,0.08);
+    border-color: var(--rust-light);
+  }
+
+  .quality-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .quality-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .quality-desc {
+    font-size: 12px;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    margin: 48px -20px;
+    padding: 40px 40px;
+    background: var(--ink);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-quote::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(176,90,42,0.3), transparent 60%);
+  }
+
+  .pull-quote p {
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.9);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+  }
+
+  .pull-quote em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  /* Special Dark section */
+  .alaya-section {
+    background: linear-gradient(135deg, #1c1410 0%, #2d2018 100%);
+    color: #fff;
+    padding: 48px 40px;
+    margin: 48px -20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alaya-section::after {
+    content: '经典';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    font-weight: 700;
+    font-family: 'Noto Serif SC', serif;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+
+  .alaya-section .section-title {
+    color: #fff;
+  }
+
+  .alaya-section .section-title span {
+    color: var(--blush);
+  }
+
+  .alaya-section p {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .alaya-section .section-num {
+    color: var(--blush);
+    opacity: 0.4;
+  }
+
+  .alaya-cards {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .alaya-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .alaya-card-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .alaya-card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 4px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .alaya-card-text {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .closing-ornament {
+    font-size: 32px;
+    margin-bottom: 28px;
+    display: block;
+    opacity: 0.4;
+  }
+
+  .closing-text {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+
+  .closing-text em {
+    font-style: normal;
+    color: var(--rust);
+    font-weight: 500;
+  }
+
+  .closing-sign {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+    opacity: 0.3;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: var(--ink); }
+  .divider-dot { width: 4px; height: 4px; background: var(--rust); border-radius: 50%; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .cover { padding: 40px 24px 36px; }
+    .main { padding: 48px 24px 80px; }
+    .pull-quote, .alaya-section { margin: 32px -10px; padding: 32px 24px; }
+    .qualities { grid-template-columns: repeat(2, 1fr); }
+    .opener::before { font-size: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-deco"></div>
+  <div class="cover-circle"></div>
+  <div class="cover-circle"></div>
+  <div class="cover-circle"></div>
+
+  <div class="cover-content">
+    <p class="cover-label">传统经典 · 儿童阅读 · 精神相遇</p>
+    <h1 class="cover-title">
+      经典的相遇
+      <em>传统经典如何走进孩子的生命</em>
+    </h1>
+    <p class="cover-subtitle">不必急于求懂，不必急于求用。让孩子在童年遇见经典，在成长中熟悉经典，在人生需要的时候重新走近经典。</p>
+    <div class="cover-line"></div>
+    <p class="cover-quote">"它更像是一场漫长的精神相遇，我们要做的，不是急着让孩子从经典中获得多少知识和道理，而是让他愿意亲近经典。"</p>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-nav">
+      <span>精神相遇</span>
+      <span>经典之美</span>
+      <span>原文为桥</span>
+    </div>
+    <div class="cover-scroll">
+      <div class="scroll-line"></div>
+      <span>向下阅读</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Opener -->
+  <div class="opener">
+    <p>现在大家都越来越感受到读传统经典的好处，但它究竟应该以怎样的方式走进孩子的生命？对于孩子而言，传统经典阅读首先不是一项国学知识积累任务，也不应该是一场急于收获人生智慧的思想启蒙。<em>它更像是一场漫长的精神相遇。</em></p>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">一</span>
+      <h2 class="section-title">
+        <span>A Spiritual Encounter</span>
+        不是知识任务，而是精神相遇
+      </h2>
+    </div>
+    <p>我们要做的，不是急着让孩子从经典中获得多少知识和道理，而是让他愿意亲近经典，感受经典，熟悉经典的语言，并在心里为这些古老而美好的文字留下一席之地。</p>
+    <p>至于经典的深意，人生的智慧，不妨交给时间。</p>
+    <div class="highlight">
+      <p>让孩子先感受它的美，熟悉它的语言，建立亲近感，再逐渐掌握自主阅读的能力。让孩子在童年遇见经典，在成长中熟悉经典，在人生需要的时候重新走近经典。</p>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+  <!-- Section 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">二</span>
+      <h2 class="section-title">
+        <span>The Beauty of Classics</span>
+        传统经典独特的美
+      </h2>
+    </div>
+    <p>传统经典有一种独特的美。这种美，有时是《诗经》里的清新、质朴与悠远，有时是唐诗宋词中的灵动、飘逸与含蓄，有时是《论语》里温厚、从容的言谈气象，有时又是《老子》中简约、深邃、澄净的思想境界。</p>
+    
+    <div class="qualities">
+      <div class="quality-card">
+        <span class="quality-icon">📜</span>
+        <div class="quality-name">清新质朴</div>
+        <div class="quality-desc">《诗经》里的清新、质朴与悠远，带着泥土与生活的气息</div>
+      </div>
+      <div class="quality-card">
+        <span class="quality-icon">🍃</span>
+        <div class="quality-name">灵动含蓄</div>
+        <div class="quality-desc">唐诗宋词中的灵动、飘逸与含蓄，言有尽而意无穷</div>
+      </div>
+      <div class="quality-card">
+        <span class="quality-icon">🪷</span>
+        <div class="quality-name">温厚从容</div>
+        <div class="quality-desc">《论语》里温厚、从容的言谈气象，如沐春风</div>
+      </div>
+      <div class="quality-card">
+        <span class="quality-icon">🌊</span>
+        <div class="quality-name">简约深邃</div>
+        <div class="quality-desc">《老子》中简约、深邃、澄净的思想境界</div>
+      </div>
+    </div>
+
+    <p>典雅、优美、庄重、灵动、飘逸、深邃、悠远、澄净……这些都是传统经典带给我们的珍贵感受。</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+  <!-- Section 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">三</span>
+      <h2 class="section-title">
+        <span>Guarding the Essence</span>
+        警惕娱乐化对气质的消解
+      </h2>
+    </div>
+    <p>然而，今天的一些传统文化童书，似乎越来越容易忽略这种美。为了迎合市场，为了吸引孩子的注意力，一些作品过分追求热闹、生动、搞笑，却在不经意间消解了传统文化原有的气质。</p>
+    
+    <div class="highlight">
+      <p>儿童读物需要考虑孩子的接受能力，可以显得通俗、生动一些。但问题在于，我们不能为了让孩子觉得有趣，就把经典本身的美破坏掉。</p>
+    </div>
+
+    <p>经典不是只有经过娱乐化改造才能被孩子接受，他们本身就对美很敏感——未必能够解释一首诗为什么好，却可能喜欢它的韵律；未必能够说清一段古文的深意，却可能对其中的某些句子产生莫名的好感。</p>
+  </div>
+
+  <!-- Pull Quote -->
+  <div class="pull-quote section" id="pq">
+    <p>经典不是只有经过娱乐化改造才能被孩子接受，他们本身就对美很敏感。<em>未必能够解释一首诗为什么好，却可能喜欢它的韵律；未必能够说清一段古文的深意，却可能对其中的某些句子产生莫名的好感。</em></p>
+  </div>
+
+  <!-- Section 4: Philosophy -->
+  <div class="section alaya-section" id="s4">
+    <div class="section-header">
+      <span class="section-num">四</span>
+      <h2 class="section-title">
+        <span>The Raft of Wisdom</span>
+        哲学经典：认识木筏，学会划法
+      </h2>
+    </div>
+    <p>《论语》《老子》等哲学经典，在孩子的传统经典阅读中尤其值得我们认真对待。中国哲学注重“默而识之”“勤而行之”“知行合一”，追求的是通过修行转化的“真知真行”，而不是仅仅停留在字面意思的“一场话说”。这些思想就像木筏，需要我们亲自站上去划着它去智慧的彼岸。</p>
+
+    <div class="alaya-cards">
+      <div class="alaya-card">
+        <span class="alaya-card-icon">🛶</span>
+        <div>
+          <div class="alaya-card-title">展示木筏 vs 学会划桨</div>
+          <div class="alaya-card-text">现在不少关于传统经典的解读，似乎更热衷于向读者展示木筏：介绍它的构造，分析它的由来，赞美它的精妙……却无意教会人怎样站上去划动双桨去渡河。</div>
+        </div>
+      </div>
+      <div class="alaya-card">
+        <span class="alaya-card-icon">🌱</span>
+        <div>
+          <div class="alaya-card-title">孩子尚未有渡河之需</div>
+          <div class="alaya-card-text">成年人阅读哲学经典，可能是因为经历了生活的起伏，想寻找内心的安顿。孩子没有成年人那么强烈的现实焦虑，也很难真正理解人生困境、精神迷茫和内心冲突。</div>
+        </div>
+      </div>
+    </div>
+
+    <p>我们要做的，是让他们认识这只木筏，知道它的存在，产生一些亲近感，最关键是教他们学会基本的划法——古文阅读能力的培养。至于什么时候真正需要这只木筏，什么时候能够从中获得智慧与力量，可以交给未来。</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+  <!-- Section 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">五</span>
+      <h2 class="section-title">
+        <span>Original vs Adaptation</span>
+        原文与改编：不要嚼饭喂人
+      </h2>
+    </div>
+    <p>传统经典阅读还有一个非常值得注意的问题，就是原文与改编、讲解之间的关系。这里得会想到中国佛教翻译史上一位重要人物——鸠摩罗什。</p>
+    <p>鸠摩罗什曾对佛经翻译有过非常形象的论述：印度的语言和文学非常讲究文采与音韵，佛经中的偈颂往往具有适合音乐吟唱的节奏和韵律。但当这些经典被翻译成汉语之后，虽然大意可能得以保留，原文的文采和韵味却容易丧失。这就好像把自己嘴里嚼过的饭再喂给别人，不仅失去了原来的滋味，甚至会让人感到不适。</p>
+    
+    <div class="highlight">
+      <p>一首古诗翻译成现代白话，我们也许能够准确地知道诗人写了什么、表达了什么情感，却未必还能感受到原诗的音韵、节奏和意境。一段古文被改写成通俗故事，我们可能更容易理解其中的情节和道理，却也可能失去了原文特有的简洁、凝练和言外之意。</p>
+    </div>
+
+    <p>现在有不少儿童传统文化读物，特别喜欢把经典改编成现代故事，或者把原文拆解成一个个知识点，再配上通俗易懂的解释。这样的书有一定价值，也确实能帮助孩子亲近经典。但问题在于，如果我们过分依赖这些改编和讲解，甚至让它们完全取代原文，孩子最终接触到的就可能只是别人加工、整理和消化之后的经典。</p>
+    <p>这就有点像鸠摩罗什所说的嚼饭喂人。别人把经典嚼碎了，再喂给孩子，孩子或许获得了其中的一些营养，却失去了亲自咀嚼、品尝和辨别的机会。</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">六</span>
+      <h2 class="section-title">
+        <span>Bridge, Not Replacement</span>
+        讲解是桥梁，而非替代品
+      </h2>
+    </div>
+    <p>我们不能因此走向另一个极端，认为改编和讲解都不应该存在。孩子的古文基础有限，有些经典距离他们的生活经验也比较遥远。完全没有注释和讲解，让孩子独自面对晦涩的文字，未必能产生好的阅读效果。适当的白话解释、背景介绍和故事讲述，都是必要的。</p>
+    <p>问题不在于要不要讲解，而在于讲解应该处于什么位置。好的改编和讲解，应该是帮助孩子走近原文的桥梁，而不是原文的替代品。</p>
+    
+    <div class="qualities">
+      <div class="quality-card">
+        <span class="quality-icon">📖</span>
+        <div class="quality-name">先读原文</div>
+        <div class="quality-desc">先让孩子听原文、读原文，感受韵律与气象</div>
+      </div>
+      <div class="quality-card">
+        <span class="quality-icon">🔑</span>
+        <div class="quality-name">再解难字</div>
+        <div class="quality-desc">解释难懂的字词与句子，适当补充背景</div>
+      </div>
+      <div class="quality-card">
+        <span class="quality-icon">🔄</span>
+        <div class="quality-name">回到原文</div>
+        <div class="quality-desc">最后还是要把孩子带回原文，让他自己品一品</div>
+      </div>
+    </div>
+
+    <p>比如，读《论语》，我们可以先让孩子听原文、读原文，再解释其中比较难懂的字词和句子，适当补充孔子及其弟子的生活背景，也可以通过故事的形式帮助孩子理解。但最后，我们还是要把孩子带回原文，让他自己读一读、品一品。</p>
+    <p>读古诗也是如此。先让孩子诵读原诗，感受它的韵律、节奏和意境，再去解释难懂的地方。对于诗中一些不容易说清楚的言外之意，不妨留一点空间，不必非要用现代语言把它解释得一览无余。因为解释得太充分，有时反而会遮蔽原文。</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+  <!-- Section 7 -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">七</span>
+      <h2 class="section-title">
+        <span>A Calm Educational Mindset</span>
+        从容的教育心态
+      </h2>
+    </div>
+    <p>尤其是一些经典作品，其思想本来就有丰富的层次。同一句话，不同的人可能有不同的理解；同一首诗，在不同的生命阶段阅读，也可能产生不同的感受。如果讲解者急于给出一个确定的结论，把作品的意义全部封闭起来，孩子就失去了自己思考和发现的空间。</p>
+    <p>传统经典阅读需要的是一种从容的教育心态——不必急于求懂，不必急于求用，而是希望孩子在成长过程中，与经典建立一种长久的联系。</p>
+    <p>让孩子先感受它的美，熟悉它的语言，建立亲近感，再逐渐掌握自主阅读的能力。</p>
+  </div>
+
+  <!-- Closing -->
+  <div class="closing section" id="closing">
+    <span class="closing-ornament">✦</span>
+    <p class="closing-text">
+      让孩子在童年遇见经典，在成长中熟悉经典，<em>在人生需要的时候重新走近经典</em>。
+    </p>
+    <p class="closing-sign">· 经典的相遇 · 传统经典如何走进孩子的生命 ·</p>
+  </div>
+
+</main>
+
+<script>
+  // Intersection Observer 滚动渐入效果
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
